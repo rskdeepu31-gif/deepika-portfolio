@@ -1058,45 +1058,79 @@
 
 
 <!-- BOOTSTRAP JAVASCRIPT -->
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <!-- EMAILJS -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script>
-    (function () {
-        emailjs.init({
-            publicKey: "RR5HmTGG5jYHBf0kN"
-        });
-    })();
 
+<script>
+    // Initialize EmailJS
+    emailjs.init({
+        publicKey: "RR5HmTGG5jYHBf0kN"
+    });
+
+    // Get contact form elements
     const contactForm = document.getElementById("contact-form");
     const contactSubmit = document.getElementById("contact-submit");
     const contactStatus = document.getElementById("contact-status");
 
-    contactForm.addEventListener("submit", function (event) {
+    // Send email when the visitor submits the form
+    contactForm.addEventListener("submit", function(event) {
+
         event.preventDefault();
 
         contactSubmit.disabled = true;
         contactSubmit.textContent = "Sending...";
-        contactStatus.textContent = "";
+        contactStatus.textContent = "Please wait, sending your message...";
 
-        emailjs.sendForm(
-            "service_fcg2b7a",
+        // Get visitor details
+        const templateParams = {
+            name: document.getElementById("visitor-name").value.trim(),
+            email: document.getElementById("visitor-email").value.trim(),
+            title: document.getElementById("visitor-subject").value.trim(),
+            message: document.getElementById("visitor-message").value.trim()
+        };
+
+        // Send email using EmailJS
+        emailjs.send(
+            "service_x0d09jy",
             "template_apogneq",
-            contactForm
-        ).then(function () {
-            contactStatus.textContent = "Your message has been sent successfully. Thank you for contacting me!";
+            templateParams
+        )
+        .then(function(response) {
+
+            console.log("SUCCESS:", response.status, response.text);
+
+            contactStatus.textContent =
+                "Your message has been sent successfully! Thank you for contacting me.";
+
+            contactStatus.style.color = "#90ee90";
+
             contactForm.reset();
-        }).catch(function (error) {
-            console.error("EmailJS error:", error);
-            contactStatus.textContent = "Sorry, your message could not be sent. Please try again or email me directly.";
-        }).finally(function () {
+
+        })
+        .catch(function(error) {
+
+            console.error("EMAIL ERROR:", error);
+
+            contactStatus.textContent =
+                "Message could not be sent: " +
+                (error.text || error.message || "Please try again.");
+
+            contactStatus.style.color = "#ff9999";
+
+        })
+        .finally(function() {
+
             contactSubmit.disabled = false;
             contactSubmit.textContent = "Send Message";
+
         });
+
     });
 </script>
 
 </body>
 </html>
+
+
