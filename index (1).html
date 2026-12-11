@@ -1,0 +1,1136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepika Shree | Portfolio</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y proximity;
+            scroll-padding-top: 70px;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: white;
+            color: #26334d;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #111d38;
+            padding: 16px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .navbar-brand span {
+            color: #76a9fa;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 18px;
+            font-size: 16px;
+        }
+
+        .nav-link:hover {
+            color: #76a9fa !important;
+        }
+
+        /* COMMON SECTIONS */
+
+        .page-section {
+            min-height: calc(100vh - 70px);
+            padding: 75px 8%;
+            display: flex;
+            align-items: center;
+            scroll-snap-align: start;
+        }
+
+        .section-heading {
+            color: #111d38;
+            font-size: 38px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .section-heading::after {
+            content: "";
+            display: block;
+            width: 75px;
+            height: 4px;
+            background: #4b83d1;
+            margin-top: 12px;
+            border-radius: 5px;
+        }
+
+        .section-description {
+            color: #536078;
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        /* HOME */
+
+        #home {
+            background: #111d38;
+            color: white;
+            min-height: calc(100vh - 70px);
+        }
+
+        .home-image {
+            width: 100%;
+            max-width: 470px;
+            height: 570px;
+            object-fit: cover;
+            object-position: center 25%;
+            border: 8px solid white;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+        }
+
+        .home-intro {
+            padding-left: 35px;
+        }
+
+        .welcome-text {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .home-intro h1 {
+            font-size: 50px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .home-intro h3 {
+            color: #91baff;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .home-intro p {
+            color: #f0f3fa;
+            font-size: 18px;
+            line-height: 1.9;
+        }
+
+        .social-button {
+            display: inline-block;
+            background: #477bc5;
+            color: white;
+            padding: 15px 28px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin: 12px 10px 0 0;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        .social-button:hover {
+            background: #6598e5;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ABOUT */
+
+        #about {
+            background: white;
+        }
+
+        .about-box {
+            background: #f3f6fc;
+            padding: 35px;
+            border-left: 5px solid #477bc5;
+            border-radius: 10px;
+        }
+
+        /* EDUCATION */
+
+        #education {
+            background: #f3f6fc;
+        }
+
+        .info-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            height: 100%;
+            border: 1px solid #e1e7f0;
+            box-shadow: 0 5px 18px rgba(17,29,56,0.06);
+            transition: 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(17,29,56,0.12);
+        }
+
+        .info-card h4 {
+            color: #1d3b70;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .info-card p {
+            color: #536078;
+            line-height: 1.8;
+        }
+
+        .year {
+            color: #477bc5;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        /* SKILLS */
+
+        #skills {
+            background: white;
+        }
+
+        .skill-group {
+            background: #f3f6fc;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .skill-group h4 {
+            color: #1d3b70;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .skill {
+            display: inline-block;
+            background: #111d38;
+            color: white;
+            padding: 11px 19px;
+            border-radius: 6px;
+            margin: 5px;
+            font-size: 15px;
+        }
+
+        /* PROJECTS */
+
+        #projects {
+            background: #f3f6fc;
+        }
+
+        .project-card {
+            background: white;
+            padding: 30px;
+            height: 100%;
+            border-radius: 12px;
+            border-top: 5px solid #477bc5;
+            box-shadow: 0 5px 20px rgba(17,29,56,0.07);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .project-card h4 {
+            color: #1d3b70;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: #536078;
+            line-height: 1.8;
+        }
+
+        .project-tech {
+            display: inline-block;
+            background: #e5edfb;
+            color: #1d3b70;
+            padding: 7px 11px;
+            border-radius: 5px;
+            margin: 4px;
+            font-size: 13px;
+        }
+
+        /* EXPERIENCE */
+
+        #experience {
+            background: white;
+        }
+
+        /* CERTIFICATIONS */
+
+        #certifications {
+            background: #f3f6fc;
+        }
+
+        .certificate-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #477bc5;
+            box-shadow: 0 4px 14px rgba(17,29,56,0.06);
+        }
+
+        .certificate-card h4 {
+            color: #1d3b70;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* ACTIVITIES */
+
+        #activities {
+            background: white;
+        }
+
+        .activity-card {
+            background: #f3f6fc;
+            padding: 25px;
+            margin-bottom: 16px;
+            border-radius: 9px;
+            border-left: 5px solid #477bc5;
+            color: #26334d;
+            font-size: 17px;
+        }
+
+        /* CONTACT */
+
+        #contact {
+            background: #111d38;
+            color: white;
+        }
+
+        #contact .section-heading {
+            color: white;
+        }
+
+        #contact .section-heading::after {
+            background: #76a9fa;
+        }
+
+        .contact-intro {
+            color: #dce5f5;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .contact-card {
+            background: #1c2b4b;
+            padding: 25px;
+            border-radius: 10px;
+            height: 100%;
+            margin-bottom: 18px;
+        }
+
+        .contact-card h4 {
+            color: #91baff;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .contact-card p,
+        .contact-card a {
+            color: white;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-card a:hover {
+            color: #91baff;
+            text-decoration: underline;
+        }
+
+        .contact-form {
+            background: #1c2b4b;
+            padding: 28px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .contact-form label {
+            color: #dce5f5;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .contact-form .form-control {
+            padding: 12px;
+            border: 1px solid #526789;
+            border-radius: 6px;
+        }
+
+        .contact-form .form-control:focus {
+            border-color: #91baff;
+            box-shadow: 0 0 0 0.2rem rgba(145,186,255,0.2);
+        }
+
+        .contact-submit {
+            background: #477bc5;
+            color: white;
+            border: 0;
+            border-radius: 7px;
+            padding: 12px 25px;
+            font-weight: bold;
+        }
+
+        .contact-submit:hover {
+            background: #6598e5;
+        }
+
+        .contact-submit:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        #contact-status {
+            margin: 15px 0 0;
+            color: #dce5f5;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0b1429;
+            color: #dce5f5;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media(max-width: 768px) {
+            .page-section {
+                padding: 55px 7%;
+            }
+
+            .home-intro {
+                padding: 0 12px;
+                text-align: center;
+                margin-top: 35px;
+            }
+
+            .home-intro h1 {
+                font-size: 36px;
+            }
+
+            .home-intro h3 {
+                font-size: 20px;
+            }
+
+            .home-image {
+                max-width: 260px;
+                height: 320px;
+            }
+
+            .section-heading {
+                font-size: 31px;
+            }
+
+            .nav-link {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="#home">
+            DEEPIka<span>.</span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#education">Education</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#skills">Skills</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#projects">Projects</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#certifications">Certifications</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#activities">Activities</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- HOME PAGE -->
+
+<section class="page-section" id="home">
+
+    <div class="container-fluid">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-5 text-center">
+
+                <!-- YOUR EXACT PHOTO PATH -->
+
+                <img src="image/deepi photo.png"
+                     alt="Deepika Shree"
+                     class="home-image">
+
+            </div>
+
+            <div class="col-lg-7 home-intro">
+
+                <div class="welcome-text">
+                    WELCOME TO MY PORTFOLIO
+                </div>
+
+                <h1>Deepika Shree R S K</h1>
+
+                <h3>
+                    Computer Science and Business Systems Student
+                </h3>
+
+                <p>
+                    I am a passionate technology enthusiast pursuing
+                    B.Tech in Computer Science and Business Systems.
+                    I am interested in programming, technology,
+                    problem-solving and learning new skills.
+                </p>
+
+                <a href="https://www.linkedin.com/in/deepika-shree-r-s-k-3a032a32b"
+                   target="_blank" rel="noopener noreferrer"
+                   class="social-button">
+                    LinkedIn
+                </a>
+
+                <a href="https://github.com/rskdeepu31-gif"
+                   target="_blank" rel="noopener noreferrer"
+                   class="social-button">
+                    GitHub
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT PAGE -->
+
+<section class="page-section" id="about">
+
+    <div class="container">
+
+        <h2 class="section-heading">About Me</h2>
+
+        <div class="about-box">
+
+            <p class="section-description">
+                I am Deepika Shree R S K, a B.Tech student in
+                Computer Science and Business Systems at
+                Thiagarajar College of Engineering, Madurai.
+            </p>
+
+            <p class="section-description">
+                My areas of interest include Artificial Intelligence
+                and Machine Learning, Data Science, Data Analytics
+                and Full Stack Web Development.
+            </p>
+
+            <p class="section-description">
+                I enjoy exploring new technologies, developing
+                projects and improving my technical and
+                problem-solving skills.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EDUCATION PAGE -->
+
+<section class="page-section" id="education">
+
+    <div class="container">
+
+        <h2 class="section-heading">Education</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="info-card">
+
+                    <div class="year">2024 – 2028</div>
+
+                    <h4>Thiagarajar College of Engineering</h4>
+
+                    <p>
+                        B.Tech - Computer Science and Business Systems
+                    </p>
+
+                    <p><strong>CGPA: 7.74</strong></p>
+
+                    <p>Madurai, Tamil Nadu</p>
+
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+
+                    <div class="year">2023 – 2024</div>
+
+                    <h4>Syed Ammal Matric Girls Hr. Sec. School</h4>
+
+                    <p>Higher Secondary - XII</p>
+
+                    <p><strong>Percentage: 91.2%</strong></p>
+
+                    <p>Ramanathapuram</p>
+
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+
+                    <div class="year">2021 – 2022</div>
+
+                    <h4>Syed Ammal Matric Girls Hr. Sec. School</h4>
+
+                    <p>Secondary School - X</p>
+
+                    <p><strong>Percentage: 96%</strong></p>
+
+                    <p>Ramanathapuram</p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS PAGE -->
+
+<section class="page-section" id="skills">
+
+    <div class="container">
+
+        <h2 class="section-heading">Technical Skills</h2>
+
+        <div class="skill-group">
+
+            <h4>Programming Languages</h4>
+
+            <span class="skill">C</span>
+            <span class="skill">C++</span>
+            <span class="skill">Python</span>
+            <span class="skill">Java</span>
+
+        </div>
+
+        <div class="skill-group">
+
+            <h4>Database</h4>
+
+            <span class="skill">MySQL</span>
+
+        </div>
+
+        <div class="skill-group">
+
+            <h4>Tools</h4>
+
+            <span class="skill">Git</span>
+            <span class="skill">GitHub</span>
+            <span class="skill">Canva</span>
+
+        </div>
+
+        <div class="skill-group">
+
+            <h4>Areas of Interest</h4>
+
+            <span class="skill">Artificial Intelligence</span>
+            <span class="skill">Machine Learning</span>
+            <span class="skill">Data Science</span>
+            <span class="skill">Data Analytics</span>
+            <span class="skill">Full Stack Web Development</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS PAGE -->
+
+<section class="page-section" id="projects">
+
+    <div class="container">
+
+        <h2 class="section-heading">My Projects</h2>
+
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+
+                <div class="project-card">
+
+                    <h4>Country Dashboard – Full Stack Web Application</h4>
+
+                    <p><em>Internship Project</em></p>
+
+                    <p>
+                        Developed a full-stack Country Dashboard using
+                        Django REST Framework and React.js. Integrated
+                        the World Bank API to fetch and manage country
+                        data, with JWT authentication, search,
+                        pagination and automated data updates using
+                        Celery and Redis. Implemented change-history
+                        tracking for data modifications and deployed
+                        the application on Render.
+                    </p>
+
+                    <span class="project-tech">Django REST Framework</span>
+                    <span class="project-tech">React.js</span>
+                    <span class="project-tech">JWT</span>
+                    <span class="project-tech">Celery</span>
+                    <span class="project-tech">Redis</span>
+                    <span class="project-tech">PostgreSQL</span>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="project-card">
+
+                    <h4>Smart AI Wound Monitoring System using ESP32-CAM</h4>
+
+                    <p><em>Academic Project</em></p>
+
+                    <p>
+                        Developed an AI-powered wound monitoring system
+                        using ESP32-CAM for remote wound image capture
+                        and analysis. Integrated IoT hardware with
+                        AI-based image classification to provide
+                        patient-friendly wound monitoring results.
+                    </p>
+
+                    <span class="project-tech">ESP32-CAM</span>
+                    <span class="project-tech">AI</span>
+                    <span class="project-tech">Machine Learning</span>
+                    <span class="project-tech">IoT</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EXPERIENCE PAGE -->
+
+<section class="page-section" id="experience">
+
+    <div class="container">
+
+        <h2 class="section-heading">Professional Experience</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <div class="info-card">
+
+                    <div class="year">June 2026</div>
+
+                    <h4>Tippapps Technologies</h4>
+
+                    <p><em>Django Full Stack Developer Intern</em></p>
+
+                    <p>
+                        Worked on a full-stack Country Dashboard using
+                        Django REST Framework and React.js, integrating
+                        the World Bank API, authentication, search,
+                        pagination and scheduled data updates.
+                    </p>
+
+                    <p><strong>Krishnankoil, Virudhunagar</strong></p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="info-card">
+
+                    <div class="year">June 2025</div>
+
+                    <h4>National Institute of Technology</h4>
+
+                    <p><em>Student Intern</em></p>
+
+                    <p>
+                        Worked on data processing for a Drupal-based
+                        institutional website, gaining practical
+                        exposure to data handling and web technologies.
+                    </p>
+
+                    <p><strong>Tiruchirappalli</strong></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CERTIFICATIONS PAGE -->
+
+<section class="page-section" id="certifications">
+
+    <div class="container">
+
+        <h2 class="section-heading">Certifications</h2>
+
+        <div class="certificate-card">
+            <h4>JavaScript</h4>
+            <p class="mb-0">Infosys Springboard</p>
+        </div>
+
+        <div class="certificate-card">
+            <h4>HTML5</h4>
+            <p class="mb-0">Infosys Springboard</p>
+        </div>
+
+        <div class="certificate-card">
+            <h4>CSS3</h4>
+            <p class="mb-0">Infosys Springboard</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ACTIVITIES PAGE -->
+
+<section class="page-section" id="activities">
+
+    <div class="container">
+
+        <h2 class="section-heading">Leadership & Activities</h2>
+
+        <div class="activity-card">
+            IEEE CIS (TCE) – Joint Secretary
+        </div>
+
+        <div class="activity-card">
+            IV Coordinator
+        </div>
+
+        <div class="activity-card">
+            Class Representative – 1st and 2nd Semester
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT PAGE -->
+
+<section class="page-section" id="contact">
+
+    <div class="container">
+
+        <h2 class="section-heading">Contact Me</h2>
+
+        <p class="contact-intro">
+            Thank you for visiting my portfolio.
+            Feel free to connect with me for professional
+            networking, collaborations and opportunities.
+        </p>
+
+        <div class="contact-form">
+            <h3 class="mb-4" style="color: #91baff;">Send Me a Message</h3>
+
+            <form id="contact-form">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="visitor-name">Your Name</label>
+                        <input type="text" class="form-control" id="visitor-name"
+                               name="name" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="visitor-email">Your Email</label>
+                        <input type="email" class="form-control" id="visitor-email"
+                               name="email" placeholder="Enter your email address" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="visitor-subject">Subject</label>
+                        <input type="text" class="form-control" id="visitor-subject"
+                               name="title" placeholder="Enter the subject" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="visitor-message">Message</label>
+                        <textarea class="form-control" id="visitor-message" name="message"
+                                  rows="5" placeholder="Write your message here..." required></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="contact-submit" id="contact-submit">
+                            Send Message
+                        </button>
+                        <p id="contact-status" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+
+                <div class="contact-card">
+
+                    <h4>Phone Number</h4>
+
+                    <p>
+                        <a href="tel:+919751739615">
+                            9751739615
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="contact-card">
+
+                    <h4>Email Address</h4>
+
+                    <p>
+                        <a href="mailto:rskdeepu31@gmail.com">
+                            rskdeepu31@gmail.com
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="contact-card">
+
+                    <h4>LinkedIn Profile</h4>
+
+                    <p>
+                        <a href="https://www.linkedin.com/in/deepika-shree-r-s-k-3a032a32b"
+                           target="_blank" rel="noopener noreferrer">
+                            www.linkedin.com/in/deepika-shree-r-s-k-3a032a32b
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="contact-card">
+
+                    <h4>GitHub Profile</h4>
+
+                    <p>
+                        <a href="https://github.com/rskdeepu31-gif"
+                           target="_blank" rel="noopener noreferrer">
+                            github.com/rskdeepu31-gif
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 Deepika Shree R S K | Personal Portfolio
+</footer>
+
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- EMAILJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+    // Initialize EmailJS
+    emailjs.init({
+        publicKey: "RR5HmTGG5jYHBf0kN"
+    });
+
+    // Get contact form elements
+    const contactForm = document.getElementById("contact-form");
+    const contactSubmit = document.getElementById("contact-submit");
+    const contactStatus = document.getElementById("contact-status");
+
+    // Send email when the visitor submits the form
+    contactForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        contactSubmit.disabled = true;
+        contactSubmit.textContent = "Sending...";
+        contactStatus.textContent = "Please wait, sending your message...";
+
+        // Get visitor details
+        const templateParams = {
+            name: document.getElementById("visitor-name").value.trim(),
+            email: document.getElementById("visitor-email").value.trim(),
+            title: document.getElementById("visitor-subject").value.trim(),
+            message: document.getElementById("visitor-message").value.trim()
+        };
+
+        // Send email using EmailJS
+        emailjs.send(
+            "service_x0d09jy",
+            "template_apogneq",
+            templateParams
+        )
+        .then(function(response) {
+
+            console.log("SUCCESS:", response.status, response.text);
+
+            contactStatus.textContent =
+                "Your message has been sent successfully! Thank you for contacting me.";
+
+            contactStatus.style.color = "#90ee90";
+
+            contactForm.reset();
+
+        })
+        .catch(function(error) {
+
+            console.error("EMAIL ERROR:", error);
+
+            contactStatus.textContent =
+                "Message could not be sent: " +
+                (error.text || error.message || "Please try again.");
+
+            contactStatus.style.color = "#ff9999";
+
+        })
+        .finally(function() {
+
+            contactSubmit.disabled = false;
+            contactSubmit.textContent = "Send Message";
+
+        });
+
+    });
+</script>
+
+</body>
+</html>
+
+
